@@ -5,20 +5,20 @@ public class Country implements Comparable<Country>{
 
     /**
      * Constructor for class Country
-     * @param n
-     * @param os
-     * @param pr
-     * @param gi
-     * @param je
-     * @param tb
-     * @param gs
-     * @param fh
-     * @param bf
-     * @param lf
-     * @param mf
-     * @param tf
-     * @param inf
-     * @param ff
+     * @param n name
+     * @param os overall score
+     * @param pr property rights
+     * @param gi gov integrity
+     * @param je judicial effectiveness
+     * @param tb tax burden
+     * @param gs government spending
+     * @param fh fiscal health
+     * @param bf business freedom
+     * @param lf labor freedom
+     * @param mf monetary freedom
+     * @param tf trade freedom
+     * @param inf investment freedom
+     * @param ff financial freedom
      */
     public Country(String n, double os, double pr, double gi, double je, double tb, double gs, double fh, double bf, double lf, double mf, double tf, double inf, double ff){
         name = n;
@@ -140,8 +140,40 @@ public class Country implements Comparable<Country>{
         return this.name.compareTo(other.name);
     }
 
+    /**
+     *
+     * @return name and overall score
+     */
     public String toString(){
-        return name + "\t| Overall Rating: " + overallScore + ""
+        return name + "\t| Overall Rating: " + overallScore;
+    }
+
+    /**
+     *
+     * @param categoryCode the sort category code
+     * @param categoryName name of that category
+     * @return name, category label, and value for that category
+     */
+    public String toDisplayString(int categoryCode, String categoryName){
+        double value;
+        switch(categoryCode){
+            case 0:  return name + "\t| " + categoryName + ": " + overallScore;
+            case 1:  value = overallScore; break;
+            case 2:  value = propertyrights; break;
+            case 3:  value = governmentIntegrity; break;
+            case 4:  value = judicialEffectiveness; break;
+            case 5:  value = taxBurden; break;
+            case 6:  value = governmentSpending; break;
+            case 7:  value = fiscalHealth; break;
+            case 8:  value = businessFreedom; break;
+            case 9:  value = laborFreedom; break;
+            case 10: value = monetaryFreedom; break;
+            case 11: value = tradeFreedom; break;
+            case 12: value = investmentFreedom; break;
+            case 13: value = financialFreedom; break;
+            default: value = overallScore;
+        }
+        return name + "\t| " + categoryName + ": " + value;
     }
 }
 

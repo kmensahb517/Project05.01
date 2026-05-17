@@ -9,14 +9,24 @@ public class CountryComparator  implements Comparator<Country> {
     1 = overall score
     2 = property rights
     3 = government integrity
+    etc
      */
 
-
+    /**
+     * Contrsuctor for CountryComparator
+     * @param a true if ascending
+     * @param cat category to sort by
+     */
     public CountryComparator(boolean a, int cat){
         asc = a;
         category = cat;
     }
 
+    /**
+     * @param c1 first country
+     * @param c2 second country
+     * @return sign based on comparison
+     */
     public int compare(Country c1, Country c2){
         int diff = 0;
         Double d1 = 0., d2 = 0.;
@@ -88,6 +98,6 @@ public class CountryComparator  implements Comparator<Country> {
             d2 = c2.getFinancialFreedom();
             diff = d1.compareTo(d2);
         }
-        return (asc) ? -diff : diff;
+        return (asc) ? diff : -diff;
     }
 }
